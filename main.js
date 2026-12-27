@@ -408,6 +408,36 @@ if ('IntersectionObserver' in window) {
     function observeProducts() {}
 
 }
+document.querySelectorAll('a[href^="#"]').forEach(link => {
+    link.addEventListener('click', function(e) {
+        const target = document.querySelector(this.getAttribute('href'));
+
+        if (target) {
+            e.preventDefault();
+
+            const start = window.scrollY;
+            const end = target.getBoundingClientRect().top + window.scrollY;
+            const distance = end - start;
+            const duration = 1200;
+            let startTime = null;
+
+            function animateScroll(currentTime) {
+                if (!startTime) startTime = currentTime;
+
+                const progress = Math.min((currentTime - startTime) / duration, 1);
+                const ease = 1 - Math.pow(1 - progress, 4);
+
+                window.scrollTo(0, start + distance * ease);
+
+                if (progress < 1) {
+                    requestAnimationFrame(animateScroll);
+                }
+            }
+
+            requestAnimationFrame(animateScroll);
+        }
+    });
+});
 
 
 /* =========================
